@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f5f8ff;
+  --surface: #ffffff;
+  --ink: #0b1220;
+  --ink-2: #475069;
+  --ink-3: #97a0b8;
+  --line: rgba(37, 99, 235, 0.1);
+  --line-strong: rgba(13, 32, 70, 0.14);
+  --grid: rgba(37, 99, 235, 0.16);
+  --accent: #2563eb;
+  --accent-2: #1e4fd6;
+  --accent-weak: #eaf1ff;
+  --accent-glow: rgba(37, 99, 235, 0.18);
+  --success: #15803d;
+  --success-weak: #effdf2;
+  --warn: #b45309;
+  --warn-weak: #fff8ec;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blue grid background, fading softly toward the center so text stays crisp */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 62% at 50% 30%, transparent 6%, #000 72%);
+  mask-image: radial-gradient(ellipse 85% 62% at 50% 30%, transparent 6%, #000 72%);
+}
+
+.grid-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 45% at 50% 12%, var(--accent-glow), transparent 70%),
+    radial-gradient(40% 30% at 85% 30%, rgba(96, 165, 250, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-14px) rotate(var(--rot, 0deg)); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.animate-rise { animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade { animation: fade 0.45s ease both; }
+.float { animation: floaty 6s ease-in-out infinite; }
+.spinner { animation: spin 0.7s linear infinite; }
+.pulse-dot { animation: pulse-ring 1.6s ease-out infinite; }
+
+.lift {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--accent) 0%, #5b8bff 60%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-rise, .animate-fade, .float, .pulse-dot, .spinner { animation: none; }
+  .lift:hover { transform: none; }
 }
